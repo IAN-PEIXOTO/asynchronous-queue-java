@@ -1,0 +1,16 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Sistema e logs
+.DS_Store
+*.log

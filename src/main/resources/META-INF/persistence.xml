@@ -10,12 +10,8 @@
         <class>com.estudojava.model.ConsultaCep</class>
     
         <properties>
-            <!-- Conexão com o PostgreSQL -->
+            <!-- Conexão com o PostgreSQL: url, usuário e senha vêm das variáveis de ambiente (ver jpaUtil) -->
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:1234/FILA_CEPS"/>
-            <property name="jakarta.persistence.jdbc.user" value="IAN"/>
-            <property name="jakarta.persistence.jdbc.password" value="200714"/>
-
             <!-- Configurações do Hibernate -->
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
             <property name="hibernate.show_sql" value="true"/>
