@@ -4,32 +4,29 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
-import java.util.Map;
-
 public class JpaUtil {
-
-    private static final EntityManagerFactory emf = Persistence.createEntityManagerFactory(
-            "Ian",
-            Map.of(
-                    "jakarta.persistence.jdbc.url", jdbcUrl(),
-                    "jakarta.persistence.jdbc.user", env("DB_USER"),
-                    "jakarta.persistence.jdbc.password", env("DB_PASSWORD")
-            )
-    );
+    private static final EntityManagerFactory EMF = Persistence.createEntityManagerFactory("Ian");
 
     public static EntityManager getEntityManager() {
-        return emf.createEntityManager();
+        return EMF.createEntityManager();
     }
 
-    private static String jdbcUrl() {
-        return "jdbc:postgresql://" + env("DB_HOST") + ":" + env("DB_PORT") + "/" + env("DB_NAME");
-    }
-
-    private static String env(String nome) {
-        String valor = System.getenv(nome);
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalStateException("Variável de ambiente ausente: " + nome);
+    public static void close() {
+        if (EMF.isOpen()) {
+            EMF.close();
         }
-        return valor;
+    }
+
+    private static String env(String nome){
+        String nomeenv = System.getenv(nome);
+        if (nomeenv == null){
+            throw new IllegalStateException("falta configurar a chave: " + nome);
+        }
+        return nomeenv;
+    }
+
+    private static String jdbcUrl(){
+        String baseurl = "jdbc:postgresql://" + env("DB_HOST") + ":" + env("DB_PORT") + "/" + env("DB_NAME");
+        return baseurl;
     }
 }

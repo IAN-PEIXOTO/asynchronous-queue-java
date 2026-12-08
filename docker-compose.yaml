@@ -5,14 +5,14 @@ services:
       - "127.0.0.1:5672:5672"
       - "127.0.0.1:15672:15672"
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?defina RABBITMQ_USER no .env}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?defina RABBITMQ_PASSWORD no .env}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:? configure o .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:? configure o .env}
     restart: always
   postgres:
     image: postgres:17
     ports:
-      - "127.0.0.1:${DB_PORT:?defina DB_PORT no .env}:5432"
+      - "127.0.0.1:${DB_PORT}:5432"
     environment:
-      POSTGRES_DB: ${DB_NAME:?defina DB_NAME no .env}
-      POSTGRES_USER: ${DB_USER:?defina DB_USER no .env}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      POSTGRES_DB: ${DB_NAME:? configure o .env}
+      POSTGRES_USER: ${DB_USER:? configure o .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:? configure o .env}

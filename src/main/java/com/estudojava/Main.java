@@ -1,35 +1,28 @@
 package com.estudojava;
-import com.estudojava.infrastructure.JpaUtil;
+import com.estudojava.client.ViaCepClient;
+import com.estudojava.dto.ViaCepResposta;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.persistence.EntityManager;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.util.Scanner;
 
 
-ObjectMapper mapper = new ObjectMapper();
-public static class HttpRequests {
-    public static void main(String[] args) throws Exception {
-        Scanner scanner = new Scanner(System.in); // classe do scanner
-        EntityManager em = JpaUtil.getEntityManager(); // classe do JPA pra sincronizar com o banco
-            System.out.println("Digite um cep que você quer");
+public  class Main {
+    public static void main(String[] args){
+
+        try {
+            ObjectMapper mapper = new ObjectMapper(); // cria o objeto mapper para converter objetos java para jason ou vice versa
+            Scanner scanner = new Scanner(System.in); // cria o objeto scanner que é pra puxar os dados
+            ViaCepClient client = new ViaCepClient(); // cria o objeto client pra se conectar com a API
+
+
+            System.out.println("Digite um cep que você queira:\n");
             String cep = scanner.next();
-
-            HttpClient client = HttpClient.newHttpClient();
-
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(STR."https://viacep.com.br/ws/\{cep}/json/"))
-                    .GET()
-                    .build();
-
-            HttpResponse<String> response = client.send(
-                    request,
-                    HttpResponse.BodyHandlers.ofString()
-            );
-
-
+            String cepCliente = client.buscar(cep);
+            ViaCepResposta resposta = mapper.readValue(cepCliente, ViaCepResposta.class);
+            System.out.println(resposta);
+        }
+        catch (Exception e){
+            System.out.println(e.getMessage());
+        }
 
     }
 }

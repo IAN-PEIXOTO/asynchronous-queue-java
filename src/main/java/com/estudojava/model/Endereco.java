@@ -7,11 +7,11 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "consulta_cep")
+@Table(name = "Endereco")
 @Getter 
 @Setter
 @NoArgsConstructor 
-public class ConsultaCep {
+public class Endereco {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Setter(AccessLevel.NONE)
@@ -20,7 +20,10 @@ public class ConsultaCep {
 
     private String cep;
     private String logradouro;
+    private String complemento;
     private String bairro;
-    private String cidade;
+    private String localidade;
     private String uf;
+    private String estado;
+    private String ibge;
 }
