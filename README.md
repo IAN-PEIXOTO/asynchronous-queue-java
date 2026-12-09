@@ -46,14 +46,15 @@ src/main/resources/
 
 Pré-requisitos: JDK 21, Maven e Docker.
 
-1. Suba o PostgreSQL e o RabbitMQ:
+1. Copie `.env.example` para `.env` e preencha usuário e senha do banco e do RabbitMQ. O `.env` fica fora do Git.
+2. Suba o PostgreSQL e o RabbitMQ:
    ```sh
    docker compose up -d
    ```
-2. Execute a classe `com.estudojava.Main` pela sua IDE (por exemplo, IntelliJ).
-3. Digite um CEP, como `01001000`, e veja o endereço retornado.
+3. Execute a classe `com.estudojava.Main` pela sua IDE (por exemplo, IntelliJ).
+4. Digite um CEP, como `01001000`, e veja o endereço retornado.
 
-O usuário e a senha do banco ficam no `docker-compose.yaml` e no `persistence.xml`. É um projeto de estudo e o banco só aceita conexões locais.
+Usuário e senha ficam no arquivo `.env`, que não é versionado. O banco só aceita conexões locais.
 
 ## O que estou praticando aqui
 

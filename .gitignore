@@ -9,3 +9,6 @@ target/
 # Sistema e logs
 .DS_Store
 *.log
+
+# Segredos locais (nunca versionar)
+.env
