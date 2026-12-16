@@ -1,0 +1,14 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Sistema e logs
+.DS_Store
+*.log
+
+# Segredos locais (use .env.example como modelo)
+.env
